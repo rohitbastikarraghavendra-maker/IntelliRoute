@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+@layer components {
+  .shell-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .shell {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .panel {
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl;
+  }
+  .eyebrow {
+    @apply text-[12.5px] font-semibold uppercase tracking-[0.13em] text-primary-700 dark:text-primary-400;
+  }
+  .section-title {
+    @apply text-[24px] sm:text-[27px] font-bold tracking-tight text-slate-900 dark:text-slate-100;
+  }
+  .page-title {
+    @apply text-[32px] sm:text-[34px] font-extrabold tracking-tight text-slate-900 dark:text-slate-100;
+  }
+  .section-label {
+    @apply text-[12.5px] font-semibold uppercase tracking-[0.11em] text-slate-500 dark:text-slate-400;
+  }
+  .body-text {
+    @apply text-[15.5px] leading-relaxed text-slate-600 dark:text-slate-300;
+  }
+  .input-base {
+    @apply w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950
+           px-3.5 py-2.5 text-[15.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400
+           focus:outline-none focus:border-primary-600 focus:ring-4 focus:ring-primary-100
+           dark:focus:ring-primary-900/40 transition;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary-700 hover:bg-primary-800
+           text-white text-[15px] font-semibold px-4 py-2.5 transition-colors
+           disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-white dark:bg-slate-900
+           border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800
+           text-slate-700 dark:text-slate-200 text-[15px] font-semibold px-4 py-2.5 transition-colors
+           disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold;
+  }
+  .table-head {
+    @apply text-left text-[12.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.35s ease-out both;
+}
+
+/* Model answers rendered from Markdown */
+.answer-md {
+  @apply text-[16px] leading-[1.75] text-slate-800 dark:text-slate-200;
+}
+.answer-md > * + * {
+  @apply mt-3;
+}
+.answer-md h1,
+.answer-md h2,
+.answer-md h3 {
+  @apply font-bold text-slate-900 dark:text-slate-100 mt-5;
+}
+.answer-md h1 { @apply text-[22px]; }
+.answer-md h2 { @apply text-[20px]; }
+.answer-md h3 { @apply text-[18px]; }
+.answer-md ul { @apply list-disc pl-6 space-y-1; }
+.answer-md ol { @apply list-decimal pl-6 space-y-1; }
+.answer-md a { @apply text-primary-700 dark:text-primary-400 underline; }
+.answer-md code {
+  @apply rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[14px] font-mono;
+}
+.answer-md pre {
+  @apply rounded-lg bg-slate-900 text-slate-100 p-4 overflow-x-auto text-[14px] leading-relaxed;
+}
+.answer-md pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.answer-md table { @apply w-full border-collapse text-[15px]; }
+.answer-md th,
+.answer-md td { @apply border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-left; }
+.answer-md blockquote { @apply border-l-4 border-slate-200 dark:border-slate-700 pl-4 text-slate-600 dark:text-slate-300; }

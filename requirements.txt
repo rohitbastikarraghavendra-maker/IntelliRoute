@@ -13,9 +13,7 @@ pandas>=2.2
 joblib>=1.4
 sentence-transformers>=3.0   # pulls in PyTorch (CPU) for the prompt embeddings
 
-# Frontend
-streamlit>=1.50
-plotly>=5.22
+# Frontend: React app in frontend/ (npm install; see README)
 
 # Testing
 pytest>=8.0

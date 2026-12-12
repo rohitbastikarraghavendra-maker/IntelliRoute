@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import time
 from contextlib import asynccontextmanager
+from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
@@ -42,7 +43,9 @@ def load_classifier(settings: Settings) -> ComplexityClassifier:
                     "(run scripts/train_classifier.py for the full comparison)", train.name)
         train_and_save(train, {"challenge": settings.challenge_dataset_path}, settings.classifier_path,
                        settings.classifier_metrics_path, fast=True, verbose=False)
-    return ComplexityClassifier.load(settings.classifier_path, settings.classifier_metrics_path)
+    classifier = ComplexityClassifier.load(settings.classifier_path, settings.classifier_metrics_path)
+    classifier.predict("Warm-up prompt so the first real request is not slow.")
+    return classifier
 
 
 def build_providers(settings: Settings) -> dict:
@@ -123,6 +126,8 @@ class TextPrompt(BaseModel):
     text: str = Field(..., min_length=1, description="The user's prompt, in any supported language.")
     source_language: str = Field("auto", description="'auto' or a language code such as hi-IN.")
     preference: str = Field("balanced", description="Routing preference: " + ", ".join(PREFERENCE_WEIGHTS))
+    input_mode: Literal["text", "voice"] = Field(
+        "text", description="'voice' when the text was dictated with the mic button (see /transcribe).")
 
 
 class TranslateRequest(BaseModel):
@@ -204,8 +209,32 @@ def classifier_metrics(request: Request):
 
 @app.post("/analyze/text")
 def analyze_text(body: TextPrompt, request: Request):
-    analysis = request.app.state.pipeline.analyze_text(body.text, body.source_language)
+    analysis = request.app.state.pipeline.analyze_text(body.text, body.source_language, input_mode=body.input_mode)
     return _route(request, analysis, body.preference)
+
+
+@app.post("/transcribe")
+async def transcribe(request: Request, file: UploadFile = File(...), language_code: str = Form("unknown")):
+    """Speech-to-text only: the frontend's mic button puts the transcript into the prompt box for editing."""
+    audio = await file.read()
+    if not audio:
+        raise HTTPException(status_code=422, detail="The recording is empty.")
+    if len(audio) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="Recording is too large; keep it under about 30 seconds.")
+    if language_code != "unknown" and language_code not in LANGUAGES:
+        raise HTTPException(status_code=422, detail=f"Unsupported language code: {language_code}")
+    pipeline: PromptPipeline = request.app.state.pipeline
+    start = time.perf_counter()
+    result = await run_in_threadpool(
+        pipeline.sarvam.transcribe, audio, filename=file.filename or "prompt.wav",
+        content_type=file.content_type or "audio/wav", language_code=language_code,
+    )
+    if not result.transcript:
+        raise HTTPException(status_code=422, detail="No speech was detected in the recording. Please try again.")
+    code = result.language_code if result.language_code in LANGUAGES else None
+    return {"transcript": result.transcript, "language_code": code,
+            "language_name": LANGUAGES.get(code) if code else None,
+            "latency_ms": round((time.perf_counter() - start) * 1000, 1)}
 
 
 @app.post("/analyze/voice")
@@ -246,6 +275,24 @@ def get_prompt(prompt_id: int, request: Request):
     if prompt is None:
         raise HTTPException(status_code=404, detail=f"Prompt {prompt_id} not found")
     return {**prompt, "responses": db.list_responses(prompt_id)}
+
+
+class RerouteRequest(BaseModel):
+    preference: str = Field(..., description="Routing preference: " + ", ".join(PREFERENCE_WEIGHTS))
+
+
+@app.post("/prompts/{prompt_id}/route")
+def reroute(prompt_id: int, body: RerouteRequest, request: Request):
+    """Re-score an analysed prompt for a different preference (the 'Optimise for' setting).
+
+    The new decision replaces the stored one, so a later /generate uses it (e.g. token-saver mode)."""
+    db: Database = request.app.state.db
+    prompt = db.get_prompt(prompt_id)
+    if prompt is None:
+        raise HTTPException(status_code=404, detail=f"Prompt {prompt_id} not found")
+    decision = request.app.state.router.rank(prompt["english_text"], prompt["complexity"], body.preference).to_dict()
+    db.update_routing(prompt_id, decision)
+    return {"prompt_id": prompt_id, "routing": decision}
 
 
 class CacheUseRequest(BaseModel):

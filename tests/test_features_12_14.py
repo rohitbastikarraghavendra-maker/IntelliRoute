@@ -141,6 +141,39 @@ def test_tokens_preference_sends_concise_instruction(client):
     assert call["max_tokens"] == TOKEN_SAVER_MAX_OUTPUT[a["complexity"]["label"]]
 
 
+def test_reroute_changes_preference_and_is_used_by_generate(client):
+    a = analyze(client, "Explain how vaccines work in the human body", "balanced")
+    r = client.post(f"/prompts/{a['prompt_id']}/route", json={"preference": "quality"})
+    assert r.status_code == 200, r.text
+    routing = r.json()["routing"]
+    assert routing["preference"] == "quality" and routing["weights"]["cost"] == 0
+    stored = client.get(f"/prompts/{a['prompt_id']}").json()
+    assert stored["preference"] == "quality"
+    assert stored["recommended_model"] == routing["recommended_model"]
+
+    # Switching to token saver after analysis must change how the answer is generated.
+    client.post(f"/prompts/{a['prompt_id']}/route", json={"preference": "tokens"})
+    model = client.get(f"/prompts/{a['prompt_id']}").json()["recommended_model"]
+    client.post("/generate", json={"prompt_id": a["prompt_id"], "model_id": model})
+    provider = client.app.state.inference.providers[client.app.state.router.get(model).provider]
+    assert provider.calls[-1]["system_prompt"] == CONCISE_SYSTEM_PROMPT
+
+    assert client.post(f"/prompts/{a['prompt_id']}/route", json={"preference": "nope"}).status_code == 422
+    assert client.post("/prompts/999999/route", json={"preference": "cost"}).status_code == 404
+
+
+def test_transcribe_then_analyze_as_voice(client, monkeypatch):
+    from intelliroute.services.sarvam import Transcription
+    sarvam = client.app.state.pipeline.sarvam
+    monkeypatch.setattr(sarvam, "transcribe", lambda audio, **kw: Transcription("What is photosynthesis?", "en-IN", 0.9))
+    r = client.post("/transcribe", files={"file": ("a.wav", b"RIFF....", "audio/wav")})
+    assert r.status_code == 200, r.text
+    assert r.json()["transcript"] == "What is photosynthesis?" and r.json()["language_name"] == "English"
+    a = client.post("/analyze/text", json={"text": r.json()["transcript"], "input_mode": "voice"}).json()
+    assert a["input_mode"] == "voice"
+    assert client.post("/transcribe", files={"file": ("a.wav", b"", "audio/wav")}).status_code == 422
+
+
 def test_cache_offer_and_use(client):
     text = "What is the boiling point of mercury in kelvin, approximately?"
     first = analyze(client, text)

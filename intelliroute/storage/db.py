@@ -125,6 +125,14 @@ class Database:
         )
         return int(cur.lastrowid)
 
+    def update_routing(self, prompt_id: int, routing: dict) -> None:
+        """Replace a prompt's routing decision (the user changed the routing preference)."""
+        self._execute(
+            "UPDATE prompts SET recommended_model = ?, routing = ?, preference = ?, routing_ms = ? WHERE id = ?",
+            (routing.get("recommended_model"), json.dumps(routing), routing.get("preference", "balanced"),
+             routing.get("routing_ms"), prompt_id),
+        )
+
     def get_prompt(self, prompt_id: int) -> dict | None:
         rows = self._query("SELECT * FROM prompts WHERE id = ?", (prompt_id,))
         if not rows:

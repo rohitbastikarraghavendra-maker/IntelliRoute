@@ -6,20 +6,20 @@ Quality-aware LLM routing for cost-optimized AI inference. V Semester Mini Proje
 
 | # | Feature | Where |
 |---|---------|-------|
-| 1 | Prompt input | `frontend/streamlit_app.py` |
-| 2 | Text or voice input (two buttons), multilingual. Voice uses Sarvam speech-to-text (`saaras:v4`) | `intelliroute/services/sarvam.py` |
+| 1 | Prompt input | `frontend/src/pages/HomePage.tsx` |
+| 2 | Text or voice input, multilingual. A mic button inside the prompt box records speech; Sarvam speech-to-text (`saaras:v4`) puts the transcript in the box for editing | `frontend/src/components/PromptBox.tsx`, `services/sarvam.py` |
 | 3 | Non-English prompts are detected and translated to English before analysis | `intelliroute/services/language.py` |
 | 4 | Answers are translated into the chosen response language (default: same as the prompt) | `intelliroute/services/inference.py` |
-| 5 | Classification as Low / Medium / High complexity (TF-IDF + handcrafted features + Logistic Regression) | `intelliroute/classifier/` |
+| 5 | Classification as Low / Medium / High complexity (BGE-small sentence embeddings + structural features + MLP, cost-sensitive decision) | `intelliroute/classifier/` |
 | 6 | Model selection by score, showing the routed model and every candidate's score | `intelliroute/routing/router.py` |
-| 7 | User can change the routed model before sending | frontend |
+| 7 | User can change the routed model before sending | `frontend/src/pages/AnalysisPage.tsx` |
 | 8 | Send: call the model (OpenAI / Gemini / Ollama), with retries and automatic fallback on failure | `intelliroute/llm/providers.py`, `services/inference.py` |
 | 9 | API key placeholders for Sarvam, OpenAI, Gemini and Ollama | `.env.example` |
 | 10 | Feedback on every answer (satisfied / not satisfied, optional comment), stored in SQLite | `intelliroute/storage/db.py` |
-| 11 | If not satisfied: escalate to the next stronger model, or pick any model | `Router.next_model`, frontend |
-| 12 | Dashboard: per-request tokens, cost, latency, routing time and feedback, plus cost against the GPT-4o-only baseline | `frontend/pages/1_📊_Dashboard.py`, `services/analytics.py` |
-| 13 | Optimise for: Balanced, Lowest cost, Best quality, Fastest response, Fewest tokens | `routing/router.py` (`PREFERENCE_WEIGHTS`) |
-| 14 | Searchable history, plus a response cache (exact and semantic) | `frontend/pages/2_🕘_History.py`, `services/cache.py` |
+| 11 | If not satisfied: escalate to the next stronger model, or pick any model | `Router.next_model`, `frontend/src/pages/AnswerPage.tsx` |
+| 12 | Dashboard: per-request tokens, cost, latency, routing time and feedback, plus cost against the GPT-4o-only baseline | `frontend/src/pages/DashboardPage.tsx`, `services/analytics.py` |
+| 13 | Optimise for: Balanced, Lowest cost, Best quality, Fastest, Token saver. Changing it after analysis re-routes the prompt immediately | `routing/router.py` (`PREFERENCE_WEIGHTS`), `POST /prompts/{id}/route` |
+| 14 | Searchable history, plus a response cache (exact and semantic) | `frontend/src/pages/HistoryPage.tsx`, `services/cache.py` |
 | – | Monthly budget with an alert at 80%; at 100% paid models are disabled | `services/analytics.py`, `Router.availability` |
 
 ### Routing preferences (feature 13)
@@ -118,8 +118,13 @@ Each answer also shows what GPT-4o would have cost for the same tokens. GPT-4o i
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env      # then put your SARVAM_API_KEY (and LLM keys) into .env
-.\.venv\Scripts\python scripts\train_classifier.py
+
+cd frontend
+npm install                 # needs Node.js 20 or newer
+cd ..
 ```
+
+The trained classifier is committed in `artifacts/`. To retrain it: `.\.venv\Scripts\python scripts\train_classifier.py`.
 
 Without a Sarvam key, English text prompts still work. Voice and non-English prompts need the key.
 
@@ -131,11 +136,23 @@ Use two terminals, both started in the project root.
 # 1. Backend (FastAPI) at http://127.0.0.1:8000, API docs at /docs
 .\.venv\Scripts\python -m uvicorn intelliroute.api.main:app --reload
 
-# 2. Frontend (Streamlit) at http://localhost:8501
-.\.venv\Scripts\python -m streamlit run frontend\streamlit_app.py
+# 2. Frontend (React + Vite) at http://127.0.0.1:5180
+cd frontend
+npm run dev
 ```
 
-If port 8000 is busy, start the backend with `--port 8001` and set `INTELLIROUTE_API_URL=http://127.0.0.1:8001` in `.env`.
+The frontend calls `/api/...`, and the Vite dev server forwards those calls to the backend. If port 8000 is busy, start the backend with `--port 8001` and create `frontend/.env` containing `INTELLIROUTE_API_URL=http://127.0.0.1:8001`.
+
+### Frontend pages
+
+| Page | What it shows |
+|---|---|
+| Ask (`/`) | Prompt box with mic button, Optimise for, prompt and answer language, examples |
+| Analysis (`/analysis`) | Difficulty rating, chosen model and every candidate's score, live Optimise for, saved-answer offer, Send |
+| Answer (`/answer`) | Opens after Send, with a Back button. Answer, tokens, cost, time, saving vs GPT-4o, feedback and escalation |
+| Dashboard (`/dashboard`) | Savings, tokens, speed, ratings, budget, charts and a CSV export of every request |
+| History (`/history`) | Search and filter past prompts and answers; ask one again |
+| How it works (`/how-it-works`) | Plain-language guide to the pipeline and the Optimise for options |
 
 ## Tests
 
@@ -152,8 +169,10 @@ The Sarvam tests use a mocked HTTP transport, so they need no key and no network
 | GET | `/health` | Backend, Sarvam key and classifier status |
 | GET | `/languages` | Supported language codes |
 | GET | `/classifier/metrics` | Training metrics and model comparison |
-| POST | `/analyze/text` | `{"text": "...", "source_language": "auto"}` → language, English text, complexity |
+| POST | `/analyze/text` | `{"text": "...", "source_language": "auto", "preference": "balanced", "input_mode": "text"}` → language, English text, complexity, routing |
 | POST | `/analyze/voice` | multipart `file` (+ optional `language_code`) → transcript plus the same analysis |
+| POST | `/transcribe` | multipart `file` (+ optional `language_code`) → transcript only (used by the mic button) |
+| POST | `/prompts/{id}/route` | `{"preference": "quality"}` → re-score an analysed prompt for a new preference |
 | POST | `/translate` | `{"text": "...", "target_language": "kn-IN"}` → English text translated to the target |
 | GET | `/models` | Model registry with prices, quality priors and availability |
 | POST | `/generate` | `{"prompt_id": 1, "model_id": "gpt-4o-mini", "response_language": "kn-IN"}` → answer, tokens, cost, latency |
