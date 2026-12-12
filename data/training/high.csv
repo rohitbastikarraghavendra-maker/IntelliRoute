@@ -1,0 +1,153 @@
+prompt,label
+"Build a complete food delivery platform for 50 lakh users with customer app, restaurant dashboard, delivery tracking and payments.",high
+"build an e-commerce website end to end",high
+"Create a full hospital management system",high
+"develop a complete school ERP for 200 schools",high
+"Make a social media app like Instagram",high
+"Build a video streaming service like Netflix",high
+"Design the architecture of a payment gateway that processes 1 crore transactions a day.",high
+"design a scalable chat system for millions of users",high
+"Create an online examination platform for 10 lakh students that prevents cheating.",high
+"Build a ride hailing app with real time driver matching and surge pricing.",high
+"Develop an inventory and billing system for a supermarket chain with 300 stores.",high
+"build a banking app with loans, accounts, cards and fraud detection",high
+"create a complete CRM for a real estate company",high
+"Design a distributed cache that survives node failures and analyze consistency trade-offs.",high
+"Build a search engine for 100 million documents with ranking and autocomplete.",high
+"Design a notification service that sends 10 crore push messages a day reliably.",high
+"Implement a distributed task queue with retries, priorities and dead letter handling.",high
+"Architect a multi tenant SaaS platform with data isolation, billing and SSO.",high
+"Create a complete airline reservation system with seat selection and overbooking logic.",high
+"develop an IoT platform to monitor 1 lakh smart meters in real time",high
+"Build a complete learning management system with video courses, quizzes and certificates for a university.",high
+"Design an online multiplayer game backend for 1 million concurrent players.",high
+"Build an AI powered customer support system with ticket routing, chatbots and analytics.",high
+"Design a data warehouse for a retail company with 10 years of sales data and build the ETL pipelines.",high
+"Create a government land records portal for an entire state with authentication and audit trails.",high
+"Prove that the sum of angles in a triangle is 180 degrees using Euclid's axioms.",high
+"Prove that log 2 is irrational.",high
+"Derive the formula for the volume of a sphere using integration.",high
+"Prove the Pythagorean theorem in two different ways.",high
+"Prove that the set of real numbers is uncountable.",high
+"Derive the quadratic formula and discuss when roots are complex.",high
+"Derive the time complexity of merge sort using the master theorem and prove it is optimal for comparison sorts.",high
+"Prove that every bounded monotonic sequence converges.",high
+"Derive Maxwell's equations in differential form from the integral form.",high
+"Prove that the number of subsets of a set with n elements is 2 to the power n, using induction and combinatorics.",high
+"Derive the Schrodinger equation and explain its physical meaning.",high
+"Solve this system using Lagrange multipliers: maximize xy subject to x + 2y = 10, and prove it is a maximum.",high
+"Prove that there is no rational number whose square is 3.",high
+"Analyze the impact of GST on small businesses in India over the last five years and recommend policy changes.",high
+"Compare the healthcare systems of India, the UK and the USA in terms of cost, access and outcomes, and propose improvements for India.",high
+"Evaluate the long term economic effects of demonetisation in India with evidence.",high
+"Critically assess whether AI will create or destroy more jobs in India by 2035, with sector wise analysis.",high
+"Develop a go to market strategy for an electric vehicle startup entering tier 2 Indian cities, including pricing, channels and risks.",high
+"Analyze the geopolitical implications of the India China border dispute on trade and regional security.",high
+"Write a research paper outline on federated learning for healthcare with literature review, methodology and evaluation plan.",high
+"Evaluate the trade-offs between nuclear, solar and coal power for India's energy future with cost and emissions analysis.",high
+"Create a five year financial model for a SaaS startup with revenue projections, burn rate and fundraising plan.",high
+"Assess the effectiveness of India's National Education Policy 2020 and suggest a phased implementation roadmap.",high
+"Debug why my microservices system has intermittent 504 errors under load and propose a systematic investigation plan.",high
+"My Kubernetes pods keep getting OOMKilled only in production; walk me through diagnosing and fixing it.",high
+"Find and fix the deadlock in a system where multiple threads transfer money between accounts, and prove your fix is deadlock free.",high
+"Our database queries became 10x slower after reaching 100 million rows, design a complete optimization strategy.",high
+"Investigate a memory leak in a long running Node.js server and propose tooling, hypotheses and fixes.",high
+"Implement a red-black tree in C++ with insert, delete and search, and prove its height bound.",high
+"Write a complete interpreter for a subset of Python including functions, loops and closures.",high
+"Implement the Raft consensus algorithm and explain how it handles leader election and log replication.",high
+"Implement a B+ tree based storage engine with range queries and crash recovery.",high
+"Write a garbage collector for a toy language using mark and sweep, and analyze its pause times.",high
+"Implement a neural network from scratch in NumPy with backpropagation, mini batches and Adam optimizer.",high
+"Build a real time object detection system for traffic cameras, including model choice, training data, deployment on edge devices and accuracy evaluation.",high
+"Design a recommendation engine for an e-commerce site with 5 crore products, handling cold start and real time updates.",high
+"Create an end to end MLOps pipeline with data versioning, training, model registry, deployment and drift monitoring.",high
+"Develop a fraud detection model for credit card transactions with extreme class imbalance, and design how it will be deployed with low latency.",high
+"Design a speech recognition system for 10 Indian languages, covering data collection, model architecture, evaluation and deployment.",high
+"Build a large scale web crawler that crawls 1 billion pages politely and stores them efficiently.",high
+"Design a stock exchange matching engine with microsecond latency and fairness guarantees.",high
+"Create a disaster management system for floods in Assam that integrates weather data, alerts and rescue coordination.",high
+"Design an end to end encrypted messaging protocol and analyze its security against active attackers.",high
+"Plan the migration of a bank's core systems from mainframe to cloud with zero data loss and regulatory compliance.",high
+"Design a zero trust security architecture for a company with 20,000 employees working remotely.",high
+"Perform a threat model for a mobile banking app and propose mitigations for each threat.",high
+"Design a CI/CD system for a monorepo with 500 engineers, covering build caching, test selection and safe deployments.",high
+"Develop a complete compiler optimization pass that performs constant folding and dead code elimination, with correctness proofs.",high
+"Build a full stack app for a gym chain with memberships, trainer scheduling, payments and analytics for 2 lakh members.",high
+"create a complete digital library system for all colleges in Karnataka",high
+"Make a complete Uber clone",high
+"build an operating system from scratch",high
+"Develop software to manage the entire supply chain of a dairy cooperative with 5 lakh farmers.",high
+"Create a smart city traffic control system using AI for a city of 1 crore people.",high
+"build a complete crypto exchange",high
+"Design a global CDN and explain caching, routing and invalidation strategies.",high
+"Create an algorithm to schedule 5000 flights across 100 airports minimizing delays, and analyze its complexity.",high
+"Solve the travelling salesman problem for 50 cities using a heuristic, justify the choice and compare with exact methods.",high
+"Formulate and solve a vehicle routing problem for a courier company with time windows and capacity constraints.",high
+"Optimize a portfolio of 20 stocks using mean variance optimization, explain the maths and the limitations.",high
+"Design an algorithm to detect communities in a social network of 100 million users.",high
+"Develop a strategy to reduce cloud costs by 40 percent for a company spending 2 crore rupees a month on AWS, without hurting reliability.",high
+"Design the complete database and API for a multi city bike rental startup, including pricing, maintenance and fleet rebalancing.",high
+"Write a complete business plan for a chain of organic cafes in Bangalore with financials for three years.",high
+"Create a full marketing strategy for launching a new smartphone brand in India, covering segmentation, positioning, channels and budget allocation.",high
+"Plan a national vaccination drive logistics system covering cold chain, scheduling and tracking for 50 crore people.",high
+"Design an election vote counting system that is secure, auditable and fast for a country of 90 crore voters.",high
+"Analyze how climate change will affect Indian agriculture by 2050 and propose an adaptation strategy with costs.",high
+"Compare transformer, LSTM and CNN architectures for time series forecasting, derive their complexities and recommend one for electricity demand prediction.",high
+"Explain how large language models are trained end to end, including tokenization, pretraining, RLHF and evaluation, with the trade-offs at each step.",high
+"Design a retrieval augmented generation system over 10 million legal documents with citation accuracy guarantees.",high
+"Build an LLM based coding assistant that understands a 2 million line codebase and answers questions with references.",high
+"Evaluate whether to build or buy a data platform for a mid sized bank, with cost, risk and timeline analysis.",high
+"Design a real time analytics dashboard for an IPL match with 10 crore viewers, including streaming ingestion and low latency queries.",high
+"Create a complete hotel booking platform like OYO with dynamic pricing and partner management.",high
+"Design a peer to peer file sharing system with incentives and analyze it against free riding.",high
+"Model the spread of misinformation on social networks mathematically and propose interventions with expected impact.",high
+"Develop a full credit scoring system for unbanked rural customers using alternative data, with fairness and regulatory analysis.",high
+"Design the complete backend for a telemedicine platform that handles 1 lakh consultations a day with video, prescriptions and records.",high
+"Create a complete agricultural marketplace connecting 10 lakh farmers to buyers with pricing, logistics and payments.",high
+"Design an automated warehouse robot coordination system for 1000 robots avoiding collisions and maximizing throughput.",high
+"Prove that the greedy algorithm for the fractional knapsack problem is optimal and show why it fails for 0/1 knapsack.",high
+"Prove that Dijkstra's algorithm fails with negative edges and design an algorithm that handles them, with proof of correctness.",high
+"Analyze the security of RSA, explain known attacks and recommend key sizes with justification.",high
+"Design a privacy preserving analytics system using differential privacy for a health app with 1 crore users.",high
+"Write a complete thesis proposal on explainable AI for medical diagnosis with research questions, methods and timeline.",high
+"Build a high frequency trading system and discuss latency optimization at hardware, network and software levels.",high
+"Design a fault tolerant control system for a metro rail network with safety guarantees.",high
+"Create a full ERP for a manufacturing company including procurement, production planning, HR and finance modules.",high
+"Plan the complete cloud architecture for a news website that gets 5 crore hits during elections.",high
+"Design a blockchain based supply chain traceability system for pharmaceutical drugs and analyze its scalability.",high
+"Develop an automated essay grading system with fairness evaluation and teacher override workflows for a state board.",high
+"Evaluate three approaches to reducing hallucinations in LLMs, design experiments to compare them and define metrics.",high
+"Design the system architecture for UPI and explain how it achieves interoperability, security and scale.",high
+"Write a detailed plan to scale a startup's backend from 10,000 to 10 million users over two years.",high
+"Create a complete mobile app and backend for a city bus network with live tracking, ticketing and route planning.",high
+"Design a recommendation and personalization system for a music streaming app with 20 crore users.",high
+"Design an exam timetable generator for a university with 300 courses, room constraints and no student clashes, and prove the problem is NP-hard.",high
+"Construct a proof that the halting problem reduces to the problem of deciding whether a program prints hello world.",high
+"Develop a full predictive maintenance system for 5000 factory machines using sensor data, from data pipeline to alerts.",high
+"Design a highly available DNS service and analyze how it withstands DDoS attacks.",high
+"Implement a complete version control system like git with commits, branches, merges and conflict resolution.",high
+"Build a document collaboration tool like Google Docs with real time editing and conflict resolution using CRDTs.",high
+"Design a carbon accounting platform for large companies covering data collection, calculation standards and reporting.",high
+"Create a comprehensive cybersecurity incident response plan for a hospital network after a ransomware attack.",high
+"design an end to end system for a hospital chain with 50 branches and 1 crore patient records",high
+"Design an autonomous drone delivery network for medicines in rural Karnataka, covering routing, safety and regulation.",high
+"Analyze and compare monetary policy responses of India and the US to post pandemic inflation with data and outcomes.",high
+"Build a complete IT helpdesk ticketing system for a company with 50,000 employees with SLAs, escalation and reporting.",high
+"Create an app for a pizza company with 2000 outlets nationwide handling orders, kitchens, delivery and loyalty points.",high
+"Implement a SQL query engine with a parser, planner and executor supporting joins and indexes.",high
+"Design a capacity planning model for a data centre for the next five years with power, cooling and cost projections.",high
+"Develop a complete automated trading strategy with backtesting, risk management and live execution.",high
+"Design a secure electronic health record system interoperable across all hospitals in India.",high
+"Create a full stack platform for freelancers with job matching, escrow payments, ratings and dispute resolution.",high
+"Prove that a graph is bipartite if and only if it has no odd cycles.",high
+"Derive the Navier-Stokes equations from conservation laws.",high
+"Prove that every planar graph is 5 colourable.",high
+"Prove the Cauchy-Schwarz inequality and give two applications.",high
+"Design a real time translation system for video calls supporting 22 Indian languages with low latency.",high
+"Plan a complete digital transformation strategy for a 100 year old textile company.",high
+"Design a system that detects deepfake videos at scale for a social media platform.",high
+"build netflix",high
+"make whatsapp",high
+"design amazon",high
+"implement a database",high
+"create an erp",high

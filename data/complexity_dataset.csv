@@ -1,0 +1,226 @@
+prompt,label
+"What is the capital of France?",low
+"Who wrote Romeo and Juliet?",low
+"Translate good morning into Spanish.",low
+"What is 15 plus 27?",low
+"Define photosynthesis in one sentence.",low
+"Hi, how are you today?",low
+"What is the boiling point of water in Celsius?",low
+"Give me a synonym for happy.",low
+"How many days are there in a leap year?",low
+"Convert 5 kilometers to miles.",low
+"What does CPU stand for?",low
+"Spell the word necessary.",low
+"Who was the first president of the United States?",low
+"What is the chemical symbol for gold?",low
+"Tell me a short joke.",low
+"What is the opposite of ancient?",low
+"What year did World War II end?",low
+"What is the square root of 144?",low
+"Name three primary colors.",low
+"What is the plural of mouse?",low
+"How many continents are there?",low
+"What is the full form of NASA?",low
+"Thank you for your help.",low
+"What time zone is Bengaluru in?",low
+"Is a tomato a fruit or a vegetable?",low
+"What is the largest planet in our solar system?",low
+"Give me a word that rhymes with cat.",low
+"What is the freezing point of water in Fahrenheit?",low
+"Who painted the Mona Lisa?",low
+"What is the currency of Japan?",low
+"Convert 100 degrees Fahrenheit to Celsius.",low
+"What is an adjective?",low
+"Write the number 47 in Roman numerals.",low
+"What language is spoken in Brazil?",low
+"How many legs does a spider have?",low
+"What is the meaning of the word ephemeral?",low
+"Correct the spelling: recieve.",low
+"What is 12 multiplied by 8?",low
+"Name the longest river in India.",low
+"What is H2O commonly called?",low
+"Good night!",low
+"Which planet is known as the Red Planet?",low
+"What is the past tense of run?",low
+"Who discovered gravity?",low
+"How many hours are in a week?",low
+"What is the abbreviation for kilogram?",low
+"Suggest a name for a pet cat.",low
+"Is 17 a prime number?",low
+"What is the national animal of India?",low
+"Say hello in French.",low
+"What is RAM?",low
+"List the days of the week.",low
+"Which gas do plants absorb from the air?",low
+"What is the speed of light?",low
+"Who invented the telephone?",low
+"Give me one tip to sleep better.",low
+"What is the binary representation of 10?",low
+"What does HTML stand for?",low
+"How do you say thank you in Hindi?",low
+"What is the smallest prime number?",low
+"Which ocean is the largest?",low
+"What is a noun? Give one example.",low
+"Rewrite this sentence in uppercase: i love coding.",low
+"What is the capital of Karnataka?",low
+"How many bits are in a byte?",low
+"Tell me a fun fact about cats.",low
+"What is the opposite of increase?",low
+"Who is known as the father of computers?",low
+"What is 25 percent of 200?",low
+"Recommend a popular fantasy novel.",low
+"Hey, I just got back from a long trip and I am feeling a bit tired, can you just tell me what day of the week it will be tomorrow if today is Monday?",low
+"My friend and I were arguing about this for a while at lunch today, so please settle it for us: what is the capital city of Australia?",low
+"I am writing a birthday card for my grandmother and I want to start it nicely, can you give me one short greeting line in English?",low
+"Could you please tell me, if it is not too much trouble, how many centimeters there are in one meter?",low
+"I keep forgetting this every single time and it is honestly embarrassing, what is the difference in spelling between their and there, in one line?",low
+"Explain how a hash table works and when to use one.",medium
+"Write a Python function that checks whether a string is a palindrome.",medium
+"Summarize the main causes of the French Revolution in a paragraph.",medium
+"Compare SQL and NoSQL databases with their pros and cons.",medium
+"Write a polite email to my professor asking for an extension on my assignment.",medium
+"Explain the difference between TCP and UDP with examples.",medium
+"What are the advantages and disadvantages of remote work?",medium
+"Write a SQL query to find the top 5 customers by total purchase amount.",medium
+"Explain overfitting in machine learning and how to prevent it.",medium
+"Describe the water cycle step by step.",medium
+"Write a short story of about 200 words about a robot learning to paint.",medium
+"How does HTTPS keep data secure during transmission?",medium
+"Explain recursion with a simple example in Python.",medium
+"Write a cover letter for a summer internship in data science.",medium
+"What is the difference between a process and a thread?",medium
+"Summarize this paragraph in three bullet points: Climate change is driven mainly by greenhouse gas emissions from burning fossil fuels, which trap heat in the atmosphere and cause rising temperatures, melting ice and extreme weather.",medium
+"Explain how gradient descent works in simple terms.",medium
+"Write a JavaScript function to debounce another function.",medium
+"What are the key features of object oriented programming? Explain each briefly.",medium
+"Create a 5 day study plan for learning the basics of Git.",medium
+"Explain the working of a binary search algorithm and its time complexity.",medium
+"Compare Python and Java for backend development.",medium
+"Write a product description for a wireless noise cancelling headphone.",medium
+"Explain the concept of supply and demand with an example.",medium
+"How do vaccines train the immune system?",medium
+"Write a Python script that reads a CSV file and prints the average of a column.",medium
+"Explain what a REST API is and list the common HTTP methods.",medium
+"What are the main differences between mitosis and meiosis?",medium
+"Give me a weekly vegetarian meal plan with high protein.",medium
+"Explain the role of the mitochondria in a cell.",medium
+"Write a regular expression to validate an email address and explain it.",medium
+"What is the difference between precision and recall?",medium
+"Draft a LinkedIn post announcing that I completed a machine learning certification.",medium
+"Explain how blockchain works to a beginner.",medium
+"Convert this Python loop into a list comprehension and explain the change: result = [] then for x in range(10) if x is even append x squared.",medium
+"Explain the causes and effects of inflation.",medium
+"Write a function in C to reverse a linked list.",medium
+"What are the benefits of using Docker containers?",medium
+"Explain the difference between supervised and unsupervised learning with examples.",medium
+"Write a short speech for a college farewell function.",medium
+"How does a neural network learn? Explain backpropagation briefly.",medium
+"Explain normalization in databases up to third normal form.",medium
+"List and explain five common sorting algorithms.",medium
+"Write unit tests in pytest for a function that adds two numbers.",medium
+"Explain the plot and main themes of the novel To Kill a Mockingbird.",medium
+"How do I set up a Python virtual environment and install packages?",medium
+"Explain the difference between stack and queue with real life examples.",medium
+"Write a professional reply to a customer complaining about a late delivery.",medium
+"Explain what Big O notation means with examples.",medium
+"What is cloud computing? Describe IaaS, PaaS and SaaS.",medium
+"Explain the greenhouse effect and its impact on global temperatures.",medium
+"Write a Python class representing a bank account with deposit and withdraw methods.",medium
+"Explain how DNS resolution works when you type a URL in the browser.",medium
+"Give me ten interview questions for a junior web developer role with short answers.",medium
+"Explain the bias variance tradeoff.",medium
+"Paraphrase this paragraph in simpler language for a ten year old: The mitochondria generate most of the chemical energy needed to power the biochemical reactions of the cell.",medium
+"What are the pros and cons of electric vehicles compared to petrol cars?",medium
+"Explain how React hooks like useState and useEffect work.",medium
+"Write a bash script that backs up a folder into a zip file with today's date.",medium
+"Explain the difference between authentication and authorization.",medium
+"Describe the main events of the Indian independence movement.",medium
+"Explain how a decision tree classifier makes predictions.",medium
+"Write a Python function to merge two sorted lists.",medium
+"Explain the CAP theorem briefly.",medium
+"Create an outline for a presentation on renewable energy.",medium
+"Explain what tokenization means in natural language processing.",medium
+"Write an SQL query that joins orders and customers and counts orders per city.",medium
+"Explain the differences between RAM and ROM in detail.",medium
+"How does public key cryptography work?",medium
+"Write a short poem about the monsoon in Bengaluru.",medium
+"Explain closures in JavaScript.",medium
+"Compare REST and GraphQL.",medium
+"Summarize the theory of evolution.",medium
+"Write a binary search in Java.",medium
+"Explain how compound interest works.",medium
+"Design a scalable URL shortener system that handles 100 million requests per day, covering database choice, caching, sharding, rate limiting and failure handling.",high
+"Prove that the square root of 2 is irrational and then generalize the proof to the square root of any prime number.",high
+"Implement an LRU cache in Python with O(1) get and put, make it thread safe, write unit tests and analyze its memory usage.",high
+"Analyze the trade-offs between microservices and monolithic architecture for a fintech startup expecting rapid growth, and recommend a migration strategy with phases and risks.",high
+"Write a research proposal on using reinforcement learning for traffic signal optimization, including literature gaps, methodology, dataset, evaluation metrics and expected limitations.",high
+"Derive the backpropagation equations for a two layer neural network with softmax output and cross entropy loss, and explain each step mathematically.",high
+"Debug this concurrent program: two threads update a shared bank balance and occasionally the final balance is wrong. Explain the race condition, propose three fixes and compare their performance impact.",high
+"Design a database schema for a hospital management system with patients, doctors, appointments, billing and prescriptions, normalize it to 3NF, and write the SQL queries for the five most common reports.",high
+"Solve this optimization problem step by step: a company produces two products with limited labour and material, formulate it as a linear program, solve it using the simplex method and interpret the shadow prices.",high
+"Compare FrugalGPT, AutoMix and RouteLLM approaches to LLM routing, critically evaluate their assumptions and propose a hybrid method that improves on all three.",high
+"Build a complete Flask REST API with JWT authentication, role based access control, input validation, pagination and error handling for a library management system, and explain the security considerations.",high
+"Explain the proof of the CAP theorem and analyze how systems like Cassandra, MongoDB and Spanner make different consistency and availability choices under network partitions.",high
+"Given an array of integers, find the length of the longest increasing subsequence in O(n log n), prove the correctness of the algorithm and analyze edge cases.",high
+"Write a detailed business plan for an edtech startup in rural India including market analysis, revenue model, cost projections for three years, competitive strategy and risk mitigation.",high
+"Evaluate the ethical, legal and economic implications of deploying facial recognition in public spaces, considering privacy law in India and the EU, and recommend a policy framework.",high
+"Design and implement a distributed rate limiter using Redis that supports sliding window limits across multiple data centers, and discuss clock skew and consistency issues.",high
+"A train leaves station A at 60 km/h and another leaves station B 300 km away at 90 km/h towards it, a bird flies between them at 120 km/h until they meet. Calculate the total distance flown by the bird, then generalize the solution for arbitrary speeds and prove it.",high
+"Refactor a 2000 line legacy Java codebase with tightly coupled classes into a clean architecture with dependency injection, describing the step by step plan, design patterns used and how to avoid regressions.",high
+"Explain the transformer architecture in depth including multi head attention, positional encoding and layer normalization, derive the computational complexity, and compare it with RNNs and state space models.",high
+"Develop a machine learning pipeline to predict customer churn: describe data cleaning, feature engineering, handling class imbalance, model selection, hyperparameter tuning, evaluation and deployment monitoring.",high
+"Prove by induction that the sum of the first n odd numbers is n squared, then prove the same result combinatorially and geometrically.",high
+"Design an end to end real time fraud detection system for UPI payments that processes 10,000 transactions per second, including streaming architecture, feature store, model serving latency budgets and false positive handling.",high
+"Write a compiler front end in Python for a small arithmetic language: tokenizer, recursive descent parser, AST and an interpreter, with error recovery and test cases.",high
+"Critically analyze the causes of the 2008 global financial crisis, compare it with the 1929 Great Depression, and evaluate which policy responses were most effective with evidence.",high
+"Implement Dijkstra's algorithm and A* search, compare their performance on a grid with obstacles, prove that A* is optimal with an admissible heuristic, and discuss heuristic design.",high
+"Plan a multi region disaster recovery strategy for a banking application with RPO of 5 minutes and RTO of 30 minutes, covering replication, failover testing, cost and compliance requirements.",high
+"Analyze the time and space complexity of quicksort in best, average and worst cases, prove the average case bound, and propose modifications to guarantee O(n log n) worst case.",high
+"Design a recommendation system for an OTT platform combining collaborative filtering and content based methods, handle cold start, explain the evaluation strategy with offline and online metrics, and outline the system architecture.",high
+"Write a multithreaded web crawler in Python that respects robots.txt, avoids duplicate URLs, handles retries with exponential backoff, limits concurrency per domain and stores results in SQLite.",high
+"Explain Godel's incompleteness theorems, outline the structure of the proof, and discuss their implications for artificial intelligence and the philosophy of mathematics.",high
+"Given the following constraints, schedule 12 university exams into 5 days without conflicts for students taking multiple courses, model it as a graph coloring problem, propose an algorithm and analyze its optimality.",high
+"Design a secure authentication system with OAuth 2.0, multi factor authentication, session management and protection against CSRF, XSS and replay attacks, and justify each design choice.",high
+"Compare quantization methods such as GPTQ, AWQ and QLoRA for large language models, analyze their effect on accuracy, memory and latency, and recommend one for edge deployment with justification.",high
+"Write a literature review of at least five approaches to energy efficient LLM inference, identify research gaps and propose a novel experiment to address one of them.",high
+"Solve the differential equation dy/dx + 2y = e^x with initial condition y(0) = 1, verify the solution, and explain the physical interpretation if it models a cooling process.",high
+"Create a complete test strategy for a payment gateway including unit, integration, load, security and chaos testing, with specific tools, metrics and acceptance criteria.",high
+"Analyze this argument for logical fallacies and rebuild it into a valid argument: all successful people wake up early, Ravi wakes up early, therefore Ravi will be successful. Then explain the formal logic behind the correction.",high
+"Design a consensus protocol for a small blockchain network, compare it with Raft and PBFT, and prove its safety under at most f faulty nodes.",high
+"Build a full stack expense tracker with a React frontend, FastAPI backend and PostgreSQL database, including authentication, charts, budget alerts, Docker deployment and CI pipeline.",high
+"Evaluate whether India should adopt a four day work week by analyzing productivity data, economic impact on different sectors, employee wellbeing research and international case studies, then give a reasoned recommendation.",high
+"Explain how garbage collection works in the JVM, compare G1, ZGC and Shenandoah collectors, and recommend tuning strategies for a low latency trading application.",high
+"Given a dataset with missing values, outliers and skewed features, design a complete preprocessing strategy, justify each technique statistically and explain how it affects different model families.",high
+"Implement a Byzantine fault tolerant key value store design, discuss the message complexity, and analyze how it behaves during network partitions and leader failures.",high
+"Write a detailed comparison of three approaches for solving the travelling salesman problem: dynamic programming, genetic algorithms and ant colony optimization, including complexity analysis and when each is preferable.",high
+"Develop a step by step proof that there are infinitely many prime numbers using two different methods and discuss which proof generalizes better.",high
+"Design the architecture of an LLM routing system that classifies prompts by complexity, selects models using a cost quality latency score, evaluates responses and escalates when quality is low, and justify every component.",high
+"Create a 12 week curriculum for teaching machine learning to engineering students, with weekly objectives, assignments, assessment rubrics and a capstone project, aligned to industry skills.",high
+"Analyze the security vulnerabilities in a typical IoT smart home setup, perform a threat model using STRIDE, and propose mitigations with their cost and usability trade-offs.",high
+"Optimize a slow SQL query on a table with 50 million rows: explain how to read the execution plan, choose indexes, rewrite the query, partition the table and measure the improvement.",high
+"Model the spread of an infectious disease using the SIR model, derive the equations, explain the basic reproduction number, simulate it in Python and discuss the effect of vaccination strategies.",high
+"Write a technical design document for migrating a monolithic e-commerce application to Kubernetes, covering service decomposition, data migration, observability, rollout strategy and rollback plans.",high
+"Explain the economic theory behind cryptocurrency price volatility, build a simple econometric model to test it and discuss the limitations of the analysis.",high
+"Design an algorithm to detect plagiarism in source code submissions that is robust to variable renaming and code reordering, and evaluate it with precision and recall on a test set.",high
+"Compare three strategies for scaling a PostgreSQL database to handle ten times the current load, analyze their costs and operational complexity, and propose a phased plan.",high
+"Translate this business requirement into a formal specification and a state machine: an order can be placed, paid, shipped, delivered, cancelled before shipping, or returned within 7 days after delivery with a refund.",high
+"Explain in detail how attention-based LLMs can hallucinate, analyze the root causes from training data and decoding, and propose a multi layered mitigation approach with evaluation methods.",high
+"Design a smart traffic management system for Bengaluru using IoT sensors and machine learning, covering data collection, prediction models, signal control algorithms, privacy and cost.",high
+"Prove that the halting problem is undecidable, then explain how this result relates to static analysis tools for detecting bugs.",high
+"Write a Python program that solves Sudoku using constraint propagation and backtracking, explain the heuristics used and analyze worst case performance.",high
+"Perform a detailed SWOT analysis of Indian semiconductor manufacturing, compare with Taiwan and South Korea, and recommend government policy steps for the next decade.",high
+"Construct a step by step derivation of the Black Scholes equation from geometric Brownian motion and explain each assumption and its practical limitations.",high
+"Design a fault tolerant data pipeline that ingests logs from 5000 servers, ensures exactly once processing, and supports both real time alerts and daily batch analytics.",high
+"Implement a minimal version of the MapReduce framework in Python with workers, task scheduling and fault recovery, and explain how it compares to Apache Spark.",high
+"Analyze how a 10 percent increase in fuel prices would affect inflation, transport costs, agriculture and household budgets in India, tracing first and second order effects.",high
+"Explain and compare the mathematical foundations of PCA, t-SNE and UMAP, derive PCA from variance maximization, and discuss when each should be used.",high
+"You are given a misbehaving production service with rising latency and memory usage over time. Describe a systematic debugging plan, the tools you would use, hypotheses to test and how to confirm the root cause.",high
+"Draft a complete privacy policy and data retention framework for a health app that complies with India's DPDP Act and GDPR, and explain the key differences between the two laws.",high
+"Design a multi agent system where AI agents negotiate resource allocation, define the protocol, incentives and conflict resolution, and analyze whether the outcome is Pareto optimal.",high
+"Prove that every connected graph with n vertices and n minus 1 edges is a tree, and use it to justify the correctness of Kruskal's algorithm.",high
+"Evaluate three architectures for a real time multilingual voice assistant for Indian languages, comparing latency, accuracy, cost and offline capability, and recommend one with an implementation roadmap.",high
+"Prove Fermat's little theorem.",high
+"Design a distributed file system like HDFS.",high
+"Derive the Euler-Lagrange equation.",high
+"Explain why P versus NP matters and the main proof barriers.",high
+"Implement a red black tree with deletion.",high

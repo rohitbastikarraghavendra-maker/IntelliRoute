@@ -1,0 +1,166 @@
+prompt,label
+"Explain how a microwave oven heats food.",medium
+"Write a Python function to count vowels in a string.",medium
+"What is the difference between RAM and storage? Explain with an analogy.",medium
+"Write a formal email requesting a meeting with a client next week.",medium
+"Explain the concept of inflation to a high school student.",medium
+"Compare iPhone and Android phones for a college student.",medium
+"Summarize the causes of World War I.",medium
+"How does GPS work?",medium
+"Write a short story about a lost puppy finding its way home.",medium
+"Explain the difference between a virus and bacteria.",medium
+"Write a JavaScript function that reverses an array without using reverse().",medium
+"What are the advantages of learning a second language?",medium
+"Create a weekly workout plan for a beginner.",medium
+"explain object oriented programming with an example",medium
+"Write an SQL query to find employees who joined in the last 30 days.",medium
+"How do solar panels generate electricity?",medium
+"Write a thank you note to my teacher.",medium
+"Explain the difference between weather and climate.",medium
+"What is machine learning? Explain with everyday examples.",medium
+"Write a bash script to rename all .txt files in a folder to .md.",medium
+"Explain how credit scores work in India.",medium
+"Compare mutual funds and fixed deposits for a salaried person.",medium
+"Write a poem about the rain in Mumbai.",medium
+"How does the immune system fight infections?",medium
+"Explain the difference between let, const and var in JavaScript.",medium
+"Give me tips to prepare for a job interview at a startup.",medium
+"Explain what a blockchain is in simple terms.",medium
+"Write a Python program to check if a year is a leap year.",medium
+"Describe the process of photosynthesis step by step.",medium
+"What are the pros and cons of social media for teenagers?",medium
+"Write a product description for a handmade cotton kurta.",medium
+"Explain the difference between HTTP and HTTPS.",medium
+"How do I make a good PowerPoint presentation?",medium
+"Explain Newton's three laws of motion with examples.",medium
+"Write a cover letter for a marketing intern position.",medium
+"Explain what an operating system does.",medium
+"Compare Python lists and tuples.",medium
+"Write a C program to find the largest of three numbers.",medium
+"Explain the water cycle for a class 5 student.",medium
+"How does a bill become a law in India?",medium
+"Write an Instagram caption for my trip to Goa, 3 options.",medium
+"What is the difference between stocks and bonds?",medium
+"Explain how vaccines work.",medium
+"Write a Java method to check whether a number is prime.",medium
+"Summarize the story of the Ramayana in a paragraph.",medium
+"Explain what cloud computing is with examples.",medium
+"Give me a 3 day itinerary for Mysore.",medium
+"Explain the difference between git merge and git rebase.",medium
+"How does a car engine work?",medium
+"Write a complaint letter to my society secretary about water shortage.",medium
+"Explain supervised learning with an example.",medium
+"What is the difference between a list and a dictionary in Python?",medium
+"Explain the role of RBI in the Indian economy.",medium
+"Write a speech for Independence Day for a school assembly.",medium
+"How does an electric motor work?",medium
+"Write a regex to validate an Indian mobile number and explain it.",medium
+"Explain the difference between DBMS and RDBMS.",medium
+"Give me 10 ideas for a college tech fest.",medium
+"Explain what an API gateway is.",medium
+"Write a function to remove duplicates from a list in Python.",medium
+"Explain the theory of relativity in simple words.",medium
+"What should I consider before buying a laptop for programming?",medium
+"Write a LinkedIn summary for a fresher software engineer.",medium
+"Explain how compound interest grows money over time with a small example.",medium
+"Explain the difference between TCP three way handshake and UDP communication.",medium
+"How do noise cancelling headphones work?",medium
+"Write a short motivational message for students before exams.",medium
+"Explain the MVC architecture.",medium
+"Write a SQL query to find duplicate emails in a users table.",medium
+"Explain what DNA is and why it matters.",medium
+"Compare Netflix and Amazon Prime for an Indian family.",medium
+"Write a birthday wish for my best friend in a funny tone.",medium
+"Explain how an elevator works.",medium
+"What are the main features of the Indian constitution?",medium
+"Write a Python script to download a webpage and count the words.",medium
+"Explain the difference between AI, ML and deep learning.",medium
+"How can I save money as a college student?",medium
+"Explain how a bicycle stays balanced.",medium
+"Write a resignation letter with one month notice.",medium
+"Explain the difference between an array and a linked list.",medium
+"Describe the main causes of air pollution in Delhi.",medium
+"Write a blog intro about minimalism.",medium
+"Explain how HTTP cookies work.",medium
+"What is a neural network? Explain like I'm 15.",medium
+"Write a function in JavaScript to check if two strings are anagrams.",medium
+"Explain the difference between GST and income tax.",medium
+"How does a refrigerator keep food cold?",medium
+"Give me a study timetable for board exams in 2 months.",medium
+"Explain the concept of opportunity cost with examples.",medium
+"Write a dialogue between a customer and a shopkeeper for an English class.",medium
+"explain the difference between process and program",medium
+"Explain the stages of mitosis.",medium
+"Write a short review of the movie Dangal.",medium
+"How do I start investing in SIPs?",medium
+"Explain what Docker is and why developers use it.",medium
+"Write a Python function to flatten a nested list.",medium
+"Explain the greenhouse effect in simple terms.",medium
+"What is the difference between a CV and a resume?",medium
+"Write an email to HR asking about the status of my application.",medium
+"Explain how search engines rank pages, briefly.",medium
+"Explain the difference between ionic and covalent bonds.",medium
+"Create a grocery list and meal plan for a family of four for a week.",medium
+"Explain how a 4G network transmits data.",medium
+"Write a short essay on the importance of trees.",medium
+"Explain the concept of recursion and write a factorial function.",medium
+"How does the stock market work?",medium
+"Explain what a VPN is and when to use one.",medium
+"Write a Python class for a simple to-do list.",medium
+"Explain the causes of the French Revolution in brief.",medium
+"Compare electric scooters and petrol scooters for Bangalore traffic.",medium
+"Explain the difference between primary key and foreign key.",medium
+"Write a limerick about a lazy cat.",medium
+"How does a QR code payment work in UPI?",medium
+"Explain Big O notation for linear and binary search.",medium
+"Write a message apologizing to a friend for missing their party.",medium
+"Explain the difference between a democracy and a monarchy.",medium
+"What are some good habits for better mental health?",medium
+"Write a SQL query to calculate monthly revenue from an orders table.",medium
+"Explain how 3D printing works.",medium
+"Explain the plot of Shakespeare's Macbeth.",medium
+"How do I write a good research abstract?",medium
+"Explain what overfitting is and give two ways to reduce it.",medium
+"Write a Python program to read a text file and print the most common word.",medium
+"Explain how the heart pumps blood.",medium
+"Write a short product pitch for a food delivery app.",medium
+"Explain what Kubernetes is at a high level.",medium
+"What is the difference between hardware and software? Give examples.",medium
+"Write an invitation message for a housewarming function.",medium
+"Explain what a hash function is.",medium
+"Explain the importance of the Green Revolution in India.",medium
+"Create a simple budget plan for a monthly salary of 40,000 rupees.",medium
+"Explain the difference between unit testing and integration testing.",medium
+"Write a short bedtime story for a 5 year old.",medium
+"How do airplanes stay in the air?",medium
+"Explain what an IP address is.",medium
+"Write a function to find the second largest number in an array.",medium
+"Explain the difference between renewable and non renewable energy.",medium
+"Describe how to make masala chai step by step.",medium
+"Explain the difference between AC and DC current.",medium
+"Write a cold email to a startup founder asking for an internship.",medium
+"Explain how sorting algorithms like bubble sort work.",medium
+"What is GST and how is it calculated on a bill?",medium
+"Explain what a cryptocurrency wallet is.",medium
+"Write a tweet thread of 4 tweets about saving water.",medium
+"explain how wifi works",medium
+"Explain polymorphism in Java with an example.",medium
+"Give me tips to improve my spoken English.",medium
+"Explain the role of enzymes in digestion.",medium
+"Write a Python function to validate a password with basic rules.",medium
+"Explain the difference between latency and bandwidth.",medium
+"Write a short summary of the Industrial Revolution.",medium
+"How does a dishwasher clean dishes?",medium
+"Explain what the stock market index Sensex represents.",medium
+"Write a professional out-of-office email reply.",medium
+"Explain gradient descent with a simple analogy.",medium
+"Compare living in Bangalore and Hyderabad for a software engineer.",medium
+"Explain the difference between an interpreter and a compiler.",medium
+"Write a short persuasive paragraph on why students should learn coding.",medium
+"Explain how antibiotics work and why resistance happens.",medium
+"Write an HTML page with a simple contact form.",medium
+"Explain the concept of a binary tree with an example.",medium
+"What are the steps to apply for a passport in India?",medium
+"Explain what a load balancer does.",medium
+"Write a short Kannada to English translation guide for 10 common phrases.",medium
+"Explain the difference between monsoon and cyclone.",medium
