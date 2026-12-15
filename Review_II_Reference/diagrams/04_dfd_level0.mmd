@@ -1,0 +1,12 @@
+%% name: 04_dfd_level0
+flowchart LR
+  U["User"]
+  P(("0<br/>IntelliRoute"))
+  L["LLM providers<br/>Ollama, Gemini, OpenAI"]
+  S["Sarvam AI"]
+  U -- "prompt or audio, preference, rating" --> P
+  P -- "analysis, answer, cost, dashboard" --> U
+  P -- "English prompt, system prompt" --> L
+  L -- "answer, token counts" --> P
+  P -- "audio, text" --> S
+  S -- "transcript, translation" --> P

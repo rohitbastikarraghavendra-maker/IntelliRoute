@@ -1,0 +1,8 @@
+http://localhost:11434   available=True  first check  2054.2 ms   cached check 0.005 ms
+http://localhost:11434   available=True  first check  2034.0 ms   cached check 0.002 ms
+http://localhost:11434   available=True  first check  2039.5 ms   cached check 0.002 ms
+http://localhost:11434   available=True  first check  2028.6 ms   cached check 0.001 ms
+http://127.0.0.1:11434   available=True  first check    36.3 ms   cached check 0.001 ms
+http://127.0.0.1:11434   available=True  first check    21.9 ms   cached check 0.001 ms
+http://127.0.0.1:11434   available=True  first check    64.5 ms   cached check 0.001 ms
+http://127.0.0.1:11434   available=True  first check    21.0 ms   cached check 0.002 ms

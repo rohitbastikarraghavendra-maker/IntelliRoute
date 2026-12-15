@@ -1,0 +1,96 @@
+@startuml IntelliRoute_Class_Diagram
+' Not rendered or checked when written. Preview before use.
+skinparam classAttributeIconSize 0
+
+class PromptPipeline {
+  +max_prompt_chars : int
+  +analyze_text(text, source_language) : dict
+  +analyze_voice(audio, language_code) : dict
+  +translate_output(text, target) : dict
+}
+class LanguageService {
+  +detect(text, hint) : Detection
+  +to_english(text, source) : Translation
+  +from_english(text, target) : Translation
+}
+class SarvamClient {
+  +configured : bool
+  +identify_language(text)
+  +translate(text, source, target, model)
+  +transcribe(audio) : Transcription
+}
+class ComplexityClassifier {
+  {static} +load(path) : ComplexityClassifier
+  +predict(text) : ComplexityResult
+}
+class Router {
+  +min_quality : float
+  +availability(spec)
+  +rank(text, complexity, preference) : RoutingDecision
+  +next_model(complexity, tried, current) : ModelSpec
+  +fallback_model(complexity, tried, failed) : ModelSpec
+}
+class ModelSpec {
+  +id : str
+  +tier : int
+  +quality : dict
+  +input_cost_per_m : float
+  +output_cost_per_m : float
+  +cost(input_tokens, output_tokens) : float
+}
+class RoutingDecision {
+  +recommended_model : str
+  +ideal_model : str
+  +reason : str
+  +candidates : list
+}
+class InferenceService {
+  +generate(prompt_id, model_id) : dict
+  +serve_from_cache(prompt_id, source_id) : dict
+  +feedback(response_id, satisfied) : dict
+}
+class ResponseCache {
+  +similarity : float
+  +lookup(text, embedding) : dict
+}
+class Database {
+  +create_prompt()
+  +create_response()
+  +latency_stats()
+  +month_spend()
+  +cache_candidates()
+}
+abstract class _HTTPProvider {
+  +max_retries : int
+  +blocked_reason(model)
+  #_post(path, payload)
+}
+class OpenAIProvider {
+  +available(model)
+  +generate(model, prompt, max_tokens, system_prompt) : Completion
+}
+class GeminiProvider {
+  +available(model)
+  +generate(model, prompt, max_tokens, system_prompt) : Completion
+}
+class OllamaProvider {
+  +available(model)
+  +generate(model, prompt, max_tokens, system_prompt) : Completion
+}
+
+_HTTPProvider <|-- OpenAIProvider
+_HTTPProvider <|-- GeminiProvider
+_HTTPProvider <|-- OllamaProvider
+PromptPipeline --> LanguageService
+PromptPipeline --> ComplexityClassifier
+PromptPipeline --> SarvamClient
+LanguageService --> SarvamClient
+Router o-- "4" ModelSpec
+Router ..> RoutingDecision : creates
+Router --> _HTTPProvider : checks
+InferenceService --> Router
+InferenceService --> _HTTPProvider : calls
+InferenceService --> LanguageService
+InferenceService --> Database
+ResponseCache --> Database
+@enduml

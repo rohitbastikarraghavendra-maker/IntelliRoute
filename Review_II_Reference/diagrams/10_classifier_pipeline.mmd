@@ -1,0 +1,15 @@
+%% name: 10_classifier_pipeline
+flowchart TB
+  subgraph T["Training, run once"]
+    D["479 labelled prompts"] --> NCV["Nested cross-validation<br/>8 candidates"] --> BEST["BGE-small + MLP"]
+    BEST --> TEST["Test set A: 225<br/>Test set B: 36"]
+    BEST --> REFIT["Refit on 704 prompts<br/>479 + test set A"] --> SAVE[("Saved classifier")]
+  end
+  subgraph S["Prediction, every prompt"]
+    X["English prompt"] --> E["BGE embedding, 384"]
+    X --> F["Structural features, 10"]
+    E --> MLP["MLP, 256 units"]
+    F --> MLP
+    MLP --> PR["P low, medium, high"] --> DEC["Lowest expected cost"] --> LAB["Level"]
+  end
+  SAVE --> MLP

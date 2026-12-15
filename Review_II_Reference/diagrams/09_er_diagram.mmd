@@ -1,0 +1,40 @@
+%% name: 09_er_diagram
+erDiagram
+  prompts ||--o{ responses : "has"
+  responses |o--o{ responses : "cache_source_id"
+  prompts {
+    int id PK
+    text created_at
+    text input_mode
+    text original_text
+    text language_code
+    text english_text
+    text complexity
+    real confidence
+    text probabilities "JSON"
+    text recommended_model
+    text routing "JSON"
+    text preference
+    real classification_ms
+    real routing_ms
+    blob embedding "384 floats"
+  }
+  responses {
+    int id PK
+    int prompt_id FK
+    int attempt_no
+    text model_id
+    text route_reason
+    text status "ok or error"
+    text response_text
+    int input_tokens
+    int output_tokens
+    real cost_usd
+    real baseline_cost_usd
+    real latency_ms
+    text error
+    text fallback_from
+    text feedback
+    int cache_source_id
+    real cache_similarity
+  }

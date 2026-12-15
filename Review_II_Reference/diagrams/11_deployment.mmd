@@ -1,0 +1,20 @@
+%% name: 11_deployment
+flowchart LR
+  subgraph PC["Developer laptop, Windows 11"]
+    B["Browser"]
+    V["Vite server<br/>127.0.0.1:5180"]
+    F["Uvicorn + FastAPI<br/>127.0.0.1:8001"]
+    O["Ollama<br/>port 11434"]
+    Q[("data/intelliroute.db")]
+    B --> V -- "/api" --> F
+    F --> O
+    F --> Q
+  end
+  subgraph NET["Internet"]
+    G["Gemini API"]
+    A["OpenAI API"]
+    S["Sarvam API"]
+  end
+  F --> G
+  F --> A
+  F --> S

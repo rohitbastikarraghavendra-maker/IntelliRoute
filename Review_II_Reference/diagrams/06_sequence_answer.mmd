@@ -1,0 +1,32 @@
+%% name: 06_sequence_answer
+sequenceDiagram
+  actor U as User
+  participant W as React app
+  participant A as FastAPI
+  participant P as PromptPipeline
+  participant R as Router
+  participant C as ResponseCache
+  participant D as SQLite
+  participant I as InferenceService
+  participant M as LLM provider
+  U->>W: Type prompt, click Analyse
+  W->>A: POST /analyze/text
+  A->>P: analyze_text()
+  P-->>A: English text, level, vector
+  A->>R: rank(text, level, preference)
+  R->>D: latency_stats(), month_spend()
+  R-->>A: scores, chosen model, ideal model
+  A->>C: lookup(text, vector)
+  C-->>A: saved answer or nothing
+  A->>D: create_prompt()
+  A-->>W: analysis, routing, cache offer
+  W-->>U: Analysis page
+  U->>W: Click Send
+  W->>A: POST /generate
+  A->>I: generate(prompt_id, model_id)
+  I->>M: generate(prompt, limit, system prompt)
+  M-->>I: answer, token counts
+  I->>D: create_response()
+  I-->>A: answer, cost, time
+  A-->>W: JSON
+  W-->>U: Answer page

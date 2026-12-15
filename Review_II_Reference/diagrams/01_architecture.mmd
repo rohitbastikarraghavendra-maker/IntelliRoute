@@ -1,0 +1,28 @@
+%% name: 01_architecture
+flowchart TB
+  U(["User: text or voice"])
+  subgraph P["1. Presentation: React, port 5180"]
+    direction LR
+    ASK["Ask"] --- ANA["Analysis"] --- ANS["Answer"] --- DASH["Dashboard"] --- HIST["History"]
+  end
+  subgraph A["2. Application: FastAPI, port 8001"]
+    direction LR
+    API["REST API<br/>main.py"] --- PIPE["PromptPipeline"] --- INF["InferenceService"] --- ANL["Analytics"]
+  end
+  subgraph R["3. Intelligence"]
+    direction LR
+    LANG["LanguageService"] --- CLS["ComplexityClassifier<br/>BGE + MLP"] --- RT["Router<br/>scoring"] --- CA["ResponseCache"]
+  end
+  subgraph M["4. Models and external services"]
+    direction LR
+    OLL["Llama 3.2 3B<br/>Ollama, local"] --- GEM["Gemini 3.5<br/>Flash-Lite"] --- MINI["GPT-4o-mini"] --- G4["GPT-4o"] --- SAR["Sarvam AI<br/>speech, translation"]
+  end
+  subgraph D["5. Data"]
+    direction LR
+    DB[("SQLite<br/>prompts, responses")] --- ART[("Trained classifier<br/>and metrics")]
+  end
+  U --> P
+  P -- "/api over HTTP" --> A
+  A --> R
+  R --> M
+  A --> D

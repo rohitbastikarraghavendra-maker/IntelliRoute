@@ -1,0 +1,44 @@
+@startuml IntelliRoute_Sequence
+' Not rendered or checked when written. Preview before use.
+autonumber
+actor User
+participant "React app" as Web
+participant FastAPI as API
+participant PromptPipeline as Pipe
+participant Router
+participant ResponseCache as Cache
+participant InferenceService as Inf
+participant "LLM provider" as LLM
+database SQLite as DB
+
+User -> Web : Type prompt, click Analyse
+Web -> API : POST /analyze/text
+API -> Pipe : analyze_text()
+Pipe --> API : English text, level, vector
+API -> Router : rank(text, level, preference)
+Router -> DB : latency_stats(), month_spend()
+Router --> API : scores, chosen model, ideal model
+API -> Cache : lookup(text, vector)
+Cache --> API : saved answer or nothing
+API -> DB : create_prompt()
+API --> Web : analysis, routing, cache offer
+Web --> User : Analysis page
+
+User -> Web : Click Send
+Web -> API : POST /generate
+API -> Inf : generate(prompt_id, model_id)
+loop until a model answers or none is left
+  Inf -> LLM : generate(prompt, limit, system prompt)
+  alt success
+    LLM --> Inf : answer, token counts
+  else failure
+    LLM --> Inf : error
+    Inf -> DB : save failed attempt
+    Inf -> Router : fallback_model()
+  end
+end
+Inf -> DB : create_response()
+Inf --> API : answer, cost, time
+API --> Web : JSON
+Web --> User : Answer page
+@enduml

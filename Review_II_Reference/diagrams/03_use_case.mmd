@@ -1,0 +1,31 @@
+%% name: 03_use_case
+flowchart LR
+  U(["👤 User"])
+  subgraph SYS["IntelliRoute"]
+    direction TB
+    UC1(["Ask by text"])
+    UC2(["Ask by voice"])
+    UC3(["Choose Optimise for"])
+    UC4(["Review chosen model and scores"])
+    UC5(["Change the model"])
+    UC6(["Use a saved answer"])
+    UC7(["Get the answer"])
+    UC8(["Rate the answer"])
+    UC9(["Try a stronger model"])
+    UC10(["View dashboard, export CSV"])
+    UC11(["Search history"])
+    UC12(["Classify complexity"])
+    UC13(["Translate"])
+    UC14(["Fall back to another model"])
+  end
+  L(["🖥️ LLM providers"])
+  S(["🖥️ Sarvam AI"])
+  U --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC10 & UC11
+  UC1 -. include .-> UC12
+  UC2 -. include .-> UC12
+  UC9 -. extend .-> UC8
+  UC14 -. extend .-> UC7
+  UC13 -. extend .-> UC12
+  UC7 --- L
+  UC2 --- S
+  UC13 --- S

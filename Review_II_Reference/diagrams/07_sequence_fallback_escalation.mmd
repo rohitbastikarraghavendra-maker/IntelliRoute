@@ -1,0 +1,31 @@
+%% name: 07_sequence_fallback_escalation
+sequenceDiagram
+  actor U as User
+  participant W as React app
+  participant I as InferenceService
+  participant R as Router
+  participant O as OpenAI
+  participant G as Gemini
+  participant D as SQLite
+  U->>W: Send a hard prompt to GPT-4o
+  W->>I: generate(gpt-4o)
+  I->>O: request
+  O-->>I: HTTP 429, no credits
+  Note over O,I: Not retried. GPT-4o blocked for 10 minutes
+  I->>D: save failed attempt
+  I->>R: fallback_model(high, tried)
+  R-->>I: gemini-3.5-flash-lite
+  I->>G: request
+  G-->>I: answer
+  I->>D: save answer, reason = fallback
+  I-->>W: answer and failed attempts
+  U->>W: Not satisfied
+  W->>I: feedback(satisfied = false)
+  I->>R: next_model(high, tried, current)
+  alt a stronger model is available
+    R-->>W: offer that model
+    U->>W: Accept
+    W->>I: generate(next model, reason = escalation)
+  else none available
+    R-->>W: offer any other available model
+  end

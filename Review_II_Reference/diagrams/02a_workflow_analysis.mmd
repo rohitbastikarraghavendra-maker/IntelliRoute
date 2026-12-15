@@ -1,0 +1,14 @@
+%% name: 02a_workflow_analysis
+flowchart TD
+  S(["Prompt"]) --> V{"Voice?"}
+  V -- yes --> STT["Speech to text<br/>user can edit"]
+  V -- no --> PRE["Clean text"]
+  STT --> PRE
+  PRE --> L{"English?"}
+  L -- no --> TR["Translate to English"]
+  L -- yes --> CL["Classify: Low, Medium or High"]
+  TR --> CL
+  CL --> RK["Score all available models"]
+  RK --> CH{"Saved answer?"}
+  CH -- "yes, and user accepts" --> USE(["Show saved answer, $0"])
+  CH -- "no, or user declines" --> SEL(["Show chosen model<br/>continue to part 2"])

@@ -1,0 +1,47 @@
+@startuml IntelliRoute_Use_Case
+' Not rendered or checked when written. Preview before use.
+left to right direction
+skinparam packageStyle rectangle
+
+actor User
+actor "LLM providers" as LLM <<system>>
+actor "Sarvam AI" as Sarvam <<system>>
+
+rectangle IntelliRoute {
+  usecase "Ask by text" as UC1
+  usecase "Ask by voice" as UC2
+  usecase "Choose Optimise for" as UC3
+  usecase "Review chosen model and scores" as UC4
+  usecase "Change the model" as UC5
+  usecase "Use a saved answer" as UC6
+  usecase "Get the answer" as UC7
+  usecase "Rate the answer" as UC8
+  usecase "Try a stronger model" as UC9
+  usecase "View dashboard, export CSV" as UC10
+  usecase "Search history" as UC11
+  usecase "Classify complexity" as UC12
+  usecase "Translate" as UC13
+  usecase "Fall back to another model" as UC14
+}
+
+User -- UC1
+User -- UC2
+User -- UC3
+User -- UC4
+User -- UC5
+User -- UC6
+User -- UC7
+User -- UC8
+User -- UC10
+User -- UC11
+
+UC1 ..> UC12 : <<include>>
+UC2 ..> UC12 : <<include>>
+UC9 ..> UC8 : <<extend>>
+UC14 ..> UC7 : <<extend>>
+UC13 ..> UC12 : <<extend>>
+
+UC7 -- LLM
+UC2 -- Sarvam
+UC13 -- Sarvam
+@enduml

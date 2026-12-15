@@ -1,0 +1,11 @@
+%% name: 02b_workflow_answer
+flowchart TD
+  SEL(["User confirms or changes the model, clicks Send"]) --> GEN["Call the model"]
+  GEN --> OK{"Answered?"}
+  OK -- "no, after retries" --> FB{"Another model left?"}
+  FB -- "yes: fall back" --> GEN
+  FB -- no --> ERR(["Show error"])
+  OK -- yes --> OUT["Translate if needed, log, show answer"]
+  OUT --> SAT{"Satisfied?"}
+  SAT -- yes --> E(["Done"])
+  SAT -- "no: user picks a stronger model" --> GEN

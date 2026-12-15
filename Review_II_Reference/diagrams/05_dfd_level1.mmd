@@ -1,0 +1,32 @@
+%% name: 05_dfd_level1
+flowchart TB
+  U["User"]
+  P1(("1<br/>Prepare<br/>prompt"))
+  P2(("2<br/>Classify"))
+  P3(("3<br/>Route"))
+  P4(("4<br/>Generate"))
+  P5(("5<br/>Feedback"))
+  P6(("6<br/>Analyse<br/>usage"))
+  D1[("D1 prompts")]
+  D2[("D2 responses")]
+  D3[("D3 trained classifier")]
+  S["Sarvam AI"]
+  L["LLM providers"]
+  U -- "text or audio" --> P1
+  P1 <-- "speech, translation" --> S
+  P1 -- "English text" --> P2
+  D3 -- "weights" --> P2
+  P2 -- "level, vector" --> P3
+  D2 -- "speeds, month spend, saved answers" --> P3
+  P3 -- "decision, vector" --> D1
+  P3 -- "chosen model" --> U
+  U -- "send" --> P4
+  D1 -- "English text" --> P4
+  P4 <-- "prompt, answer" --> L
+  P4 -- "tokens, cost, time" --> D2
+  P4 -- "answer" --> U
+  U -- "rating" --> P5
+  P5 -- "rating" --> D2
+  D1 --> P6
+  D2 --> P6
+  P6 -- "dashboard, history" --> U
