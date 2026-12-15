@@ -31,6 +31,8 @@ export interface Routing {
   reason: string;
   candidates: Candidate[];
   routing_ms?: number;
+  ideal_model?: string | null;
+  ideal_unavailable_reason?: string;
 }
 
 export interface CacheHit {

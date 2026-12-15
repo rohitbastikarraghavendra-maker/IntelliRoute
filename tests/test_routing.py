@@ -190,3 +190,15 @@ def test_database_round_trip(tmp_path):
     db.set_feedback(rid, False, "too short")
     assert db.get_response(rid)["feedback"] == "not_satisfied"
     assert db.latency_stats()[(MINI, "low")] == {"n": 3, "avg_latency_ms": 1100.0}
+
+
+def test_offline_best_fit_is_reported_with_the_fallback():
+    decision = make_router(openai=False).rank("Design a distributed database", "high")
+    assert decision.recommended_model == FLASH_LITE
+    assert decision.ideal_model == GPT4O
+    assert "Cloud strong" in decision.reason and "falling back" in decision.reason
+
+
+def test_no_ideal_model_when_best_fit_is_online():
+    decision = make_router().rank("Design a distributed database", "high")
+    assert decision.recommended_model == GPT4O and decision.ideal_model is None

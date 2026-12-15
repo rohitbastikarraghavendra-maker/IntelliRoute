@@ -30,6 +30,7 @@ export function AnalysisPage() {
 
   const routing = analysis?.routing;
   const recommended = routing?.recommended_model ?? '';
+  const ideal = routing?.ideal_model ? routing.candidates.find((c) => c.model_id === routing.ideal_model) : undefined;
   useEffect(() => {
     setChoice(recommended);
   }, [recommended]);
@@ -154,10 +155,28 @@ export function AnalysisPage() {
           {/* Routing */}
           <div className="panel p-6">
             <p className="eyebrow">Chosen model</p>
+            {ideal && (
+              <div className="mt-3 rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 dark:bg-amber-950/30 p-4">
+                <p className="text-[13.5px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                  Best fit for this prompt
+                </p>
+                <p className="mt-0.5 text-[22px] font-extrabold text-slate-900 dark:text-slate-100">
+                  {ideal.display_name}
+                  <span className="ml-2 text-[14px] font-medium text-slate-500">{PROVIDER_LABEL[ideal.provider] ?? ideal.provider}</span>
+                  <span className="ml-2 align-middle rounded-full bg-amber-200 dark:bg-amber-800 px-2.5 py-0.5 text-[12px] font-bold text-amber-900 dark:text-amber-100">
+                    Unavailable
+                  </span>
+                </p>
+                <p className="mt-1 text-[14px] text-slate-700 dark:text-slate-300">
+                  {shortReason(routing.ideal_unavailable_reason ?? ideal.unavailable_reason).replace(/^(Offline|Off): /, 'Why: ')}.
+                  {rec ? ' So we fall back to the best model that is online right now:' : ''}
+                </p>
+              </div>
+            )}
             {rec ? (
               <div className="mt-3 rounded-xl border-2 border-primary-600 bg-primary-50/60 dark:bg-primary-950/40 p-4">
                 <p className="text-[13.5px] text-slate-600 dark:text-slate-300">
-                  Optimising for <b>{preferenceLabel(routing.preference)}</b>, we recommend
+                  {ideal ? 'Fallback' : <>Optimising for <b>{preferenceLabel(routing.preference)}</b>, we recommend</>}
                 </p>
                 <p className="mt-0.5 text-[24px] font-extrabold text-primary-900 dark:text-primary-100">
                   {rec.display_name}
@@ -174,7 +193,7 @@ export function AnalysisPage() {
               </div>
             )}
 
-            <CandidateTable candidates={routing.candidates} recommended={recommended} minQuality={routing.min_quality} />
+            <CandidateTable candidates={routing.candidates} recommended={recommended} ideal={routing.ideal_model ?? ''} minQuality={routing.min_quality} />
             <p className="mt-2 text-[13px] text-slate-500 dark:text-slate-400">
               Score = {routing.weights.quality} × quality − {routing.weights.cost} × cost − {routing.weights.latency} × wait
               time. Only models with expected quality of at least {routing.min_quality.toFixed(2)} can be picked.
@@ -301,7 +320,7 @@ export function AnalysisPage() {
   );
 }
 
-function CandidateTable({ candidates, recommended, minQuality }: { candidates: Candidate[]; recommended: string; minQuality: number }) {
+function CandidateTable({ candidates, recommended, ideal, minQuality }: { candidates: Candidate[]; recommended: string; ideal: string; minQuality: number }) {
   return (
     <div className="mt-5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
       <table className="w-full text-[14.5px]">
@@ -317,12 +336,18 @@ function CandidateTable({ candidates, recommended, minQuality }: { candidates: C
         <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
           {candidates.map((c) => {
             const isRec = c.model_id === recommended;
+            const isIdeal = c.model_id === ideal;
             return (
-              <tr key={c.model_id} className={isRec ? 'bg-primary-50/60 dark:bg-primary-950/30' : undefined}>
+              <tr key={c.model_id} className={isRec ? 'bg-primary-50/60 dark:bg-primary-950/30' : isIdeal ? 'bg-amber-50 dark:bg-amber-950/20' : undefined}>
                 <td className="px-3 py-2.5">
                   <span className="flex items-center gap-1.5 font-semibold">
                     {isRec && <Star size={14} className="text-primary-700 fill-primary-700" />}
                     {c.display_name}
+                    {isIdeal && (
+                      <span className="rounded-full bg-amber-200 dark:bg-amber-800 px-2 py-0.5 text-[11px] font-bold text-amber-900 dark:text-amber-100">
+                        Best fit · offline
+                      </span>
+                    )}
                   </span>
                   <span className="block text-[12.5px] text-slate-500 dark:text-slate-400">
                     {c.available ? PROVIDER_LABEL[c.provider] ?? c.provider : shortReason(c.unavailable_reason)}

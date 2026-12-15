@@ -101,6 +101,10 @@ class RoutingDecision:
     reason: str
     candidates: list[Candidate]
     routing_ms: float
+    # The model that would be picked if every model were online. Set only when it differs from
+    # recommended_model because it is unavailable, so the UI can say "best fit is X, but it is offline".
+    ideal_model: str | None = None
+    ideal_unavailable_reason: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -184,11 +188,33 @@ class Router:
         if best:
             best.status = "recommended"
 
+        ideal = self._ideal(candidates, min_quality, wq, wc, wl)
+        ideal_model, ideal_reason = None, ""
+        if ideal is not None and not ideal.available and (best is None or ideal.model_id != best.model_id):
+            ideal_model, ideal_reason = ideal.model_id, ideal.unavailable_reason
+            if best:
+                reason = (f"{ideal.display_name} is the best fit for this prompt but is unavailable right now; "
+                          f"falling back to {best.display_name}, the best available model.")
+
         return RoutingDecision(
             recommended_model=best.model_id if best else None, complexity=complexity, preference=preference,
             weights={"quality": wq, "cost": wc, "latency": wl}, min_quality=min_quality, reason=reason,
             candidates=candidates, routing_ms=round((time.perf_counter() - start) * 1000, 2),
+            ideal_model=ideal_model, ideal_unavailable_reason=ideal_reason,
         )
+
+    @staticmethod
+    def _ideal(candidates: list[Candidate], min_quality: float, wq: float, wc: float, wl: float) -> Candidate | None:
+        """The pick the same score would make if every model were available."""
+        if not candidates:
+            return None
+        max_cost = max(c.est_cost_usd for c in candidates)
+        max_latency = max(c.est_latency_ms for c in candidates) or 1.0
+        pool = [c for c in candidates if c.expected_quality >= min_quality]
+        if not pool:
+            return max(candidates, key=lambda c: c.expected_quality)
+        return max(pool, key=lambda c: wq * c.expected_quality - wc * normalised_cost(c.est_cost_usd, max_cost)
+                   - wl * c.est_latency_ms / max_latency)
 
     def next_model(self, complexity: str, tried: set[str], current: str | None) -> ModelSpec | None:
         """The cheapest untried, available model expected to do better than `current`."""
