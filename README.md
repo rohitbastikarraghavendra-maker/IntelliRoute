@@ -1,6 +1,6 @@
 # IntelliRoute
 
-Quality-aware LLM routing for cost-optimized AI inference. V Semester Mini Project (BCI586), RNSIT CSE (AI & ML).
+Quality-aware LLM routing  for cost-optimized AI inference. V Semester Mini Project (BCI586), RNSIT CSE (AI & ML).
 
 ## Features (all 14, plus Phase-I budget alerts)
 
